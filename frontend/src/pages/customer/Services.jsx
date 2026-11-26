@@ -67,7 +67,7 @@ const Services = () => {
 
   return (
     <>
-      <PageHero eyebrow="What we offer" title="Our Services" subtitle="Find the perfect treatment, then book it in a few clicks." />
+      <PageHero eyebrow="What we offer" title="Our Services" subtitle="Henna, kitso braiding, facials, spa, makeup and nails — book in a few clicks." />
 
       <section className="container-page py-10">
         {/* Search, filter and sort */}

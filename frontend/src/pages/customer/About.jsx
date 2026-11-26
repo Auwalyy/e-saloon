@@ -7,11 +7,11 @@ import PageHero, { SectionHeading } from '../../components/common/PageHero';
 import SmartImage from '../../components/ui/SmartImage';
 import { Reveal } from '../../components/ui/Motion';
 
-const STORY_IMAGE = 'https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=1000&q=70';
+const STORY_IMAGE = 'https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=1000&q=70';
 
 const VALUES = [
-  { icon: HiOutlineLightBulb, title: 'Our Mission', text: 'To make every client look and feel their best through skilled, honest and attentive service.' },
-  { icon: HiOutlineEye, title: 'Our Vision', text: 'To be the most trusted salon in the city, where booking is effortless and quality is never in doubt.' },
+  { icon: HiOutlineLightBulb, title: 'Our Mission', text: 'To make every client look and feel their best through skilled, honest and attentive service rooted in Northern Nigerian beauty traditions.' },
+  { icon: HiOutlineEye, title: 'Our Vision', text: 'To be the most trusted salon in Kano, where booking is effortless and quality is never in doubt.' },
   { icon: HiOutlineHeart, title: 'Our Values', text: 'Care for people, pride in our craft, respect for your time and a spotless, welcoming space.' },
 ];
 
@@ -41,13 +41,13 @@ const About = () => {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="eyebrow mb-3">Our story</p>
-            <h2 className="section-title">Beauty, care and convenience under one roof</h2>
+            <h2 className="section-title">Northern Nigerian beauty, care and convenience under one roof</h2>
             <p className="text-gray-600 mt-5 leading-relaxed">
-              {settings.about || `${settings.businessName} is a full-service salon offering hair, braiding, skincare, spa, makeup and nail services.`}
+              {settings.about || `${settings.businessName} is a full-service salon offering henna, kitso braiding, skincare, spa, Arewa bridal makeup and nail services.`}
             </p>
             <p className="text-gray-600 mt-4 leading-relaxed">
               We built this online platform so you never have to call around or wait in line again. See what is available,
-              choose your stylist, and book the time that works for you. Your appointments, payments and receipts stay in
+              choose your specialist, and book the time that works for you. Your appointments, payments and receipts stay in
               one place.
             </p>
             <Link to="/book" className="btn-primary mt-8">Book an Appointment</Link>

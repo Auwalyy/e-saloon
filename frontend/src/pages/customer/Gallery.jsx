@@ -11,7 +11,7 @@ import EmptyState from '../../components/ui/EmptyState';
 import Button from '../../components/ui/Button';
 import { Skeleton } from '../../components/ui/Skeleton';
 
-const CATEGORIES = ['Hair', 'Braids', 'Facials', 'Spa', 'Makeup', 'Pedicure'];
+const CATEGORIES = ['Henna', 'Kitso', 'Facials', 'Spa', 'Makeup', 'Nails'];
 
 /** Photo gallery filtered by category, with a keyboard-friendly lightbox. */
 const Gallery = () => {

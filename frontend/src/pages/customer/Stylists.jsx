@@ -24,7 +24,7 @@ const Stylists = () => {
 
   return (
     <>
-      <PageHero eyebrow="Our team" title="Meet Our Stylists" subtitle="Skilled, friendly professionals ready to look after you." />
+      <PageHero eyebrow="Our team" title="Meet Our Specialists" subtitle="Skilled, friendly professionals ready to look after you." />
 
       <section className="container-page py-10">
         <SearchInput value={search} onChange={setSearch} placeholder="Search by name or specialisation..." className="max-w-md mx-auto mb-8" />
@@ -32,7 +32,7 @@ const Stylists = () => {
         {loading ? (
           <CardGridSkeleton count={6} />
         ) : error ? (
-          <EmptyState icon={HiOutlineUserGroup} title="We could not load our stylists" message={error} action={<Button onClick={refetch}>Try again</Button>} />
+          <EmptyState icon={HiOutlineUserGroup} title="We could not load our specialists" message={error} action={<Button onClick={refetch}>Try again</Button>} />
         ) : stylists.length === 0 ? (
           <EmptyState icon={HiOutlineUserGroup} title="No stylists found" message="Try a different search term." />
         ) : (

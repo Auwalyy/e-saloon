@@ -3,7 +3,7 @@
  */
 const mongoose = require('mongoose');
 
-const CATEGORIES = ['Hair', 'Braids', 'Facials', 'Spa', 'Makeup', 'Pedicure'];
+const CATEGORIES = ['Henna', 'Kitso', 'Facials', 'Spa', 'Makeup', 'Nails'];
 
 const galleryItemSchema = new mongoose.Schema(
   {

@@ -18,19 +18,19 @@ import StarRating from '../../components/ui/StarRating';
 import { CardGridSkeleton, Skeleton } from '../../components/ui/Skeleton';
 import { Reveal } from '../../components/ui/Motion';
 
-const HERO_IMAGE = 'https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1200&q=70';
+const HERO_IMAGE = 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=70';
 const HERO_PHOTOS = {
-  main: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=75',
-  detail: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=75',
+  main: 'https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=900&q=75',
+  detail: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=75',
 };
 
 const FEATURES = [
-  { icon: HiOutlineBadgeCheck, title: 'Expert stylists', text: 'Experienced professionals who keep training in the latest techniques.' },
-  { icon: HiOutlineSparkles, title: 'Premium products', text: 'Trusted, salon-grade brands that are kind to your hair and skin.' },
+  { icon: HiOutlineBadgeCheck, title: 'Expert artists', text: 'Experienced henna and kitso specialists trained in Northern Nigerian beauty traditions.' },
+  { icon: HiOutlineSparkles, title: 'Authentic products', text: 'Premium henna powder, braiding thread and skincare products sourced locally.' },
   { icon: HiOutlineCalendar, title: 'Easy online booking', text: 'Pick your service, stylist and time in under a minute, any time of day.' },
   { icon: HiOutlineShieldCheck, title: 'Clean and safe', text: 'Tools are sanitised after every client and stations are cleaned between visits.' },
   { icon: HiOutlineClock, title: 'We respect your time', text: 'Real-time availability means no double bookings and no long waits.' },
-  { icon: HiOutlineHeart, title: 'Personal care', text: 'Every treatment starts with a conversation about what you want.' },
+  { icon: HiOutlineHeart, title: 'Personal care', text: 'Every treatment starts with a conversation about what you want — from lalle to kitso.' },
 ];
 
 const buildFaqs = (settings) => [
@@ -107,8 +107,7 @@ const Home = () => {
               <span className="text-gold-400 italic">{settings.tagline.split(' ').slice(-1)}</span>
             </h1>
             <p className="mt-6 text-lg text-gray-300 max-w-xl leading-relaxed">
-              Hair, braids, skincare, spa, makeup and nails by stylists who love what they do. Book your appointment online in
-              under a minute.
+              Henna (lalle), kitso braiding, Arewa bridal makeup, skincare and spa — by specialists who celebrate Northern Nigerian beauty. Book your appointment online in under a minute.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link to="/book" className="btn-primary !px-8 !py-4 !text-base">Book Appointment</Link>
@@ -127,10 +126,10 @@ const Home = () => {
           {/* Photo composition */}
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative hidden lg:block h-[480px]">
             <div className="absolute right-0 top-0 w-[68%] h-[400px] rounded-[2rem] overflow-hidden ring-1 ring-white/10 shadow-2xl">
-              <img src={HERO_PHOTOS.main} alt="A stylist blow-drying a client's hair" className="w-full h-full object-cover" />
+              <img src={HERO_PHOTOS.main} alt="Kitso braiding in progress" className="w-full h-full object-cover" />
             </div>
             <div className="absolute left-0 bottom-0 w-[46%] h-[280px] rounded-[2rem] overflow-hidden ring-4 ring-salon-dark shadow-2xl">
-              <img src={HERO_PHOTOS.detail} alt="Makeup being applied" className="w-full h-full object-cover" />
+              <img src={HERO_PHOTOS.detail} alt="Intricate henna design" className="w-full h-full object-cover" />
             </div>
             {todayHours && (
               <div className="absolute right-4 -bottom-2 bg-white text-salon-dark rounded-2xl shadow-xl px-5 py-4 flex items-center gap-3">
@@ -153,7 +152,7 @@ const Home = () => {
           {[
             { icon: HiOutlineStar, label: 'Average rating', value: summary?.count ? `${summary.average.toFixed(1)} / 5` : null },
             { icon: HiOutlineHeart, label: 'Verified reviews', value: summary?.count },
-            { icon: HiOutlineBadgeCheck, label: 'Professional stylists', value: stylists.data?.pagination?.total },
+            { icon: HiOutlineBadgeCheck, label: 'Specialists', value: stylists.data?.pagination?.total },
             { icon: HiOutlineSparkles, label: 'Service categories', value: categories.data?.data?.length },
           ].map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-center gap-4 px-6 py-5">
@@ -170,7 +169,7 @@ const Home = () => {
       {/* Popular services */}
       <section className="section">
         <div className="container-page">
-          <SectionHeading eyebrow="Our services" title="Popular Services" subtitle="The treatments our clients book again and again." />
+          <SectionHeading eyebrow="Our services" title="Popular Services" subtitle="The treatments our clients book again and again — from lalle to kitso." />
           {services.loading ? (
             <CardGridSkeleton count={6} />
           ) : (
@@ -189,7 +188,7 @@ const Home = () => {
       {/* Why choose us */}
       <section className="section bg-white">
         <div className="container-page">
-          <SectionHeading eyebrow="Why choose us" title="The Aisha's Salon Difference" subtitle="Little details that make every visit feel special." />
+          <SectionHeading eyebrow="Why choose us" title="The Aisha's Salon Difference" subtitle="Little details that make every visit feel special, rooted in Northern Nigerian tradition." />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, text }, index) => (
               <Reveal key={title} delay={index * 0.05}>
@@ -209,7 +208,7 @@ const Home = () => {
       {/* Featured stylists */}
       <section className="section">
         <div className="container-page">
-          <SectionHeading eyebrow="Our team" title="Featured Stylists" subtitle="Meet the talented people behind every great look." />
+          <SectionHeading eyebrow="Our team" title="Featured Specialists" subtitle="Meet the talented people behind every great look." />
           {stylists.loading ? (
             <CardGridSkeleton count={4} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" />
           ) : (
@@ -321,8 +320,8 @@ const Home = () => {
       <section className="gold-gradient text-salon-dark">
         <div className="container-page py-16 text-center">
           <HiOutlineStar className="w-10 h-10 mx-auto opacity-80" />
-          <h2 className="text-3xl md:text-4xl font-bold mt-4">Ready for your next great look?</h2>
-          <p className="mt-3 text-salon-dark/80 max-w-xl mx-auto">Choose a time that suits you and we will take care of the rest.</p>
+          <h2 className="text-3xl md:text-4xl font-bold mt-4">Ready for your next beautiful look?</h2>
+          <p className="mt-3 text-salon-dark/80 max-w-xl mx-auto">Choose a time that suits you — henna, kitso, makeup or spa — and we will take care of the rest.</p>
           <Link to="/book" className="inline-flex mt-8 bg-salon-dark text-white hover:bg-black font-semibold px-8 py-4 rounded-xl text-lg transition-colors shadow-lg">
             Book Your Appointment
           </Link>

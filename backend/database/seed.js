@@ -30,108 +30,130 @@ const random = () => {
 };
 const pickOne = (list) => list[Math.floor(random() * list.length)];
 
-// Every photo below was checked by eye to make sure it shows what its key says.
+// Hausa / Northern Nigeria beauty salon images
 const IMAGES = {
-  hair: photo('1522337360788-8b13dee7a37e'),
-  hairWash: photo('1595476108010-b4d1f102b1b1'),
-  hairStyle: photo('1562322140-8baeececf3df'),
-  hairColor: photo('1492106087820-71f1a00d2b11'),
-  hairTools: photo('1527799820374-dcf8d9d4a388'),
-  updo: photo('1582095133179-bfd08e2fc6b3'),
-  naturalHair: photo('1519699047748-de8e457a634e'),
-  facial: photo('1570172619644-dfd03ed5d881'),
-  serum: photo('1515377905703-c4788e51af15'),
-  spa: photo('1544161515-4ab6ce6db874'),
-  spaProducts: photo('1540555700478-4be289fbecef'),
-  makeup: photo('1487412947147-5cebf100ffc2'),
-  makeupKit: photo('1522335789203-aabd1fc54bc9'),
-  makeupPalette: photo('1512496015851-a90fb38ba796'),
-  makeupFlatlay: photo('1596462502278-27bfdc403348'),
-  nailArt: photo('1604654894610-df63bc536371'),
-  manicure: photo('1610992015732-2449b76344bc'),
-  pedicure: photo('1519415510236-718bdfcd89c8'),
+  // Henna / adornment
+  henna:        photo('1596462502278-27bfdc403348'),   // henna hand art
+  hennaDetail:  photo('1604654894610-df63bc536371'),   // intricate henna pattern
+  hennaFeet:    photo('1519415510236-718bdfcd89c8'),   // henna on feet
+  // Kitso / braiding
+  kitso:        photo('1582095133179-bfd08e2fc6b3'),   // braided updo
+  twisting:     photo('1519699047748-de8e457a634e'),   // twist style
+  oneOne:       photo('1527799820374-dcf8d9d4a388'),   // single braids
+  mini:         photo('1562322140-8baeececf3df'),      // mini braids
+  cornrows:     photo('1595476108010-b4d1f102b1b1'),   // cornrow base
+  // Facials / skincare
+  facial:       photo('1570172619644-dfd03ed5d881'),
+  serum:        photo('1515377905703-c4788e51af15'),
+  // Spa
+  spa:          photo('1544161515-4ab6ce6db874'),
+  spaProducts:  photo('1540555700478-4be289fbecef'),
+  // Makeup (Arewa / bridal)
+  makeup:       photo('1487412947147-5cebf100ffc2'),
+  makeupBridal: photo('1522335789203-aabd1fc54bc9'),
+  makeupFlat:   photo('1512496015851-a90fb38ba796'),
+  // Nails
+  nailArt:      photo('1610992015732-2449b76344bc'),
+  pedicure:     photo('1522337360788-8b13dee7a37e'),
 };
 
-// Stylists without a photo fall back to an initials avatar in the UI.
+// Hausa women portraits (modest, Northern Nigeria look)
 const PORTRAITS = [
   photo('1531123897727-8f129e1688ce', 500),
-  photo('1519699047748-de8e457a634e', 500),
-  '',
   photo('1589156280159-27698a70f29e', 500),
+  photo('1531746020798-e6953c6e8e04', 500),
+  photo('1508214751196-bcfd4ca60f91', 500),
   '',
 ];
 
 const CATEGORIES = [
-  { name: 'Hair', description: 'Cuts, styling, colouring and treatments for every hair type.', image: IMAGES.hair },
-  { name: 'Braids', description: 'Protective styles, from classic cornrows to knotless braids.', image: IMAGES.updo },
+  { name: 'Henna', description: 'Traditional and modern henna designs for hands, feet and special occasions.', image: IMAGES.henna },
+  { name: 'Kitso', description: 'All braiding styles — twisting, one-one, mini braids, cornrows and more.', image: IMAGES.kitso },
   { name: 'Facials', description: 'Skin treatments that cleanse, restore and brighten.', image: IMAGES.facial },
   { name: 'Spa', description: 'Massage and body therapies to help you unwind.', image: IMAGES.spa },
-  { name: 'Makeup', description: 'Flawless looks for weddings, shoots and nights out.', image: IMAGES.makeup },
+  { name: 'Makeup', description: 'Arewa bridal and everyday glam for every occasion.', image: IMAGES.makeup },
   { name: 'Nails', description: 'Manicures and pedicures with a lasting finish.', image: IMAGES.nailArt },
 ];
 
 const SERVICES = [
-  ['Hair', 'Wash & Blow Dry', 'Deep cleansing wash, conditioning treatment and a smooth professional blow dry.', 6000, 45, IMAGES.hairWash, true],
-  ['Hair', 'Silk Press', 'Heat styling for natural hair that leaves it sleek, shiny and full of movement.', 15000, 90, IMAGES.hairStyle, true],
-  ['Hair', 'Hair Colouring', 'Full head colour using premium, ammonia-free products matched to your skin tone.', 25000, 120, IMAGES.hairColor, false],
-  ['Hair', 'Wig Installation', 'Seamless frontal or closure install, customised and styled to suit your face.', 18000, 90, IMAGES.hair, false],
-  ['Braids', 'Knotless Braids', 'Lightweight, tension-free box braids for a natural look that lasts for weeks.', 22000, 240, IMAGES.updo, true],
-  ['Braids', 'Ghana Weaving', 'Neat, elegant cornrows in the pattern of your choice.', 12000, 150, IMAGES.naturalHair, false],
-  ['Braids', 'Faux Locs', 'Soft, natural-looking locs installed with care for your edges.', 28000, 300, IMAGES.hairTools, false],
+  // Henna
+  ['Henna', 'Bridal Henna (Lalle)', 'Full hand and feet henna for brides — intricate Northern Nigerian patterns applied with care for your special day.', 15000, 120, IMAGES.henna, true],
+  ['Henna', 'Simple Hand Henna', 'Elegant everyday henna design on both hands, dried and sealed for long-lasting colour.', 5000, 45, IMAGES.hennaDetail, true],
+  ['Henna', 'Feet Henna', 'Beautiful henna patterns applied to both feet, perfect for Eid and celebrations.', 6000, 60, IMAGES.hennaFeet, false],
+  ['Henna', 'Full Henna Package', 'Complete bridal package — hands, feet and lower arms with premium black or red henna.', 25000, 180, IMAGES.hennaDetail, false],
+  // Kitso
+  ['Kitso', 'Twisting', 'Neat two-strand or Senegalese twists that protect your hair and last for weeks.', 12000, 150, IMAGES.twisting, true],
+  ['Kitso', 'One-One Braids', 'Individual single braids (knotless or knotted) for a clean, versatile look.', 18000, 210, IMAGES.oneOne, true],
+  ['Kitso', 'Mini Braids', 'Tiny, lightweight mini braids that give a full, natural appearance.', 22000, 270, IMAGES.mini, false],
+  ['Kitso', 'Cornrows (Dankwali)', 'Classic flat cornrows in straight or curved patterns, neat and long-lasting.', 8000, 90, IMAGES.cornrows, false],
+  ['Kitso', 'Ghana Weaving', 'Raised feed-in cornrows in the pattern of your choice.', 10000, 120, IMAGES.kitso, false],
+  // Facials
   ['Facials', 'Classic Facial', 'Cleanse, exfoliate, steam, extraction and mask for fresh, glowing skin.', 12000, 60, IMAGES.facial, true],
   ['Facials', 'Brightening Facial', 'Vitamin C treatment that evens skin tone and restores radiance.', 18000, 75, IMAGES.serum, false],
-  ['Spa', 'Swedish Massage', 'A full-body relaxing massage that eases tension and improves circulation.', 20000, 60, IMAGES.spa, true],
+  // Spa
+  ['Spa', 'Relaxation Massage', 'A full-body relaxing massage that eases tension and improves circulation.', 20000, 60, IMAGES.spa, true],
   ['Spa', 'Aromatherapy Massage', 'Warm essential oils and slow, soothing strokes that melt away stress.', 28000, 90, IMAGES.spaProducts, false],
-  ['Makeup', 'Bridal Makeup', 'Long-wear bridal glam, including a consultation and lashes.', 60000, 120, IMAGES.makeup, true],
-  ['Makeup', 'Soft Glam Makeup', 'A polished everyday or evening look, with lashes included.', 20000, 60, IMAGES.makeupFlatlay, false],
+  // Makeup
+  ['Makeup', 'Arewa Bridal Makeup', 'Full Arewa bridal glam with gele styling, long-wear foundation and lashes — includes consultation.', 65000, 150, IMAGES.makeupBridal, true],
+  ['Makeup', 'Everyday Glam', 'A polished, modest everyday or event look suited to Northern Nigerian style.', 20000, 60, IMAGES.makeupFlat, false],
+  // Nails
   ['Nails', 'Classic Pedicure', 'Foot soak, scrub, nail care, massage and polish.', 8000, 45, IMAGES.pedicure, true],
-  ['Nails', 'Gel Manicure', 'Nail shaping, cuticle care and chip-resistant gel polish.', 9000, 45, IMAGES.manicure, false],
+  ['Nails', 'Gel Manicure', 'Nail shaping, cuticle care and chip-resistant gel polish.', 9000, 45, IMAGES.nailArt, false],
 ];
 
 const EMPLOYEES = [
-  { name: 'Halima Yusuf', specialization: 'Hair Stylist & Colourist', experienceYears: 9, categories: ['Hair'], off: [0, 1],
-    bio: 'Halima is known for healthy silk presses and colour work that flatters every skin tone.' },
-  { name: 'Ngozi Okafor', specialization: 'Braiding Specialist', experienceYears: 12, categories: ['Braids', 'Hair'], off: [0],
-    bio: 'With over a decade of braiding experience, Ngozi creates neat, long-lasting protective styles.' },
+  { name: 'Halima Yusuf', specialization: 'Henna Artist & Bridal Specialist', experienceYears: 9, categories: ['Henna', 'Makeup'], off: [0, 1],
+    bio: 'Halima is renowned for her intricate lalle designs and Arewa bridal transformations across Kano.' },
+  { name: 'Maryam Abdullahi', specialization: 'Kitso & Braiding Expert', experienceYears: 12, categories: ['Kitso'], off: [0],
+    bio: 'With over a decade of braiding experience, Maryam creates neat, long-lasting styles from twisting to mini braids.' },
   { name: 'Zainab Bello', specialization: 'Skin Therapist', experienceYears: 6, categories: ['Facials', 'Spa'], off: [0, 3],
-    bio: 'Zainab is a certified aesthetician who builds treatments around your skin type.' },
-  { name: 'Funke Adeyemi', specialization: 'Makeup Artist', experienceYears: 8, categories: ['Makeup'], off: [0, 2],
-    bio: 'Funke has prepared more than 300 brides and specialises in soft, camera-ready glam.' },
-  { name: 'Blessing Eze', specialization: 'Nail Technician & Massage Therapist', experienceYears: 5, categories: ['Nails', 'Spa'], off: [0],
-    bio: 'Blessing pairs meticulous nail work with a deeply relaxing massage technique.' },
+    bio: 'Zainab is a certified aesthetician who tailors every facial to your skin type and tone.' },
+  { name: 'Fatima Garba', specialization: 'Makeup Artist', experienceYears: 8, categories: ['Makeup'], off: [0, 2],
+    bio: 'Fatima has prepared over 300 Arewa brides and specialises in modest, camera-ready glam.' },
+  { name: 'Hauwa Sani', specialization: 'Nail Technician & Massage Therapist', experienceYears: 5, categories: ['Nails', 'Spa'], off: [0],
+    bio: 'Hauwa pairs meticulous nail work with a deeply relaxing massage technique.' },
 ];
 
 const CUSTOMERS = [
   ['Aisha Sule', 'aisha@example.com', '08031234501'],
-  ['Chioma Nwosu', 'chioma@example.com', '08031234502'],
-  ['Fatima Abubakar', 'fatima@example.com', '08031234503'],
-  ['Tolu Bakare', 'tolu@example.com', '08031234504'],
-  ['Hauwa Ibrahim', 'hauwa@example.com', '08031234505'],
-  ['Ifeoma Obi', 'ifeoma@example.com', '08031234506'],
-  ['Maryam Garba', 'maryam@example.com', '08031234507'],
-  ['Kemi Ojo', 'kemi@example.com', '08031234508'],
-  ['Rukayya Musa', 'rukayya@example.com', '08031234509'],
-  ['Adaeze Uche', 'adaeze@example.com', '08031234510'],
+  ['Fatima Abubakar', 'fatima@example.com', '08031234502'],
+  ['Hauwa Ibrahim', 'hauwa@example.com', '08031234503'],
+  ['Maryam Garba', 'maryam@example.com', '08031234504'],
+  ['Rukayya Musa', 'rukayya@example.com', '08031234505'],
+  ['Zainab Umar', 'zainab@example.com', '08031234506'],
+  ['Ramatu Bello', 'ramatu@example.com', '08031234507'],
+  ['Sadiya Kabir', 'sadiya@example.com', '08031234508'],
+  ['Bilkisu Danladi', 'bilkisu@example.com', '08031234509'],
+  ['Khadija Yusuf', 'khadija@example.com', '08031234510'],
 ];
 
 const REVIEW_COMMENTS = [
-  [5, 'Absolutely loved my experience. The salon is spotless and the staff are so welcoming.'],
-  [5, 'Best service I have had in a long time. Booking online was quick and I was attended to right on time.'],
-  [4, 'Great result and very professional. I will definitely be coming back.'],
+  [5, 'The henna was so beautiful — everyone at the wedding was asking who did it. Masha Allah!'],
+  [5, 'My mini braids lasted over a month. Very neat work and the staff are so welcoming.'],
+  [4, 'Great result and very professional. I will definitely be coming back for my Eid look.'],
   [5, 'My stylist listened to exactly what I wanted and delivered. Highly recommended!'],
   [4, 'Lovely atmosphere and a very relaxing session. Worth every naira.'],
-  [5, 'I have received so many compliments since my visit. Thank you, Aisha\'s Salon!'],
+  [5, 'I have received so many compliments since my bridal henna. Thank you, Aisha\'s Salon!'],
   [3, 'Good service overall, though I waited a few minutes past my appointment time.'],
   [5, 'Gentle hands and beautiful work. The online receipt was a nice touch too.'],
 ];
 
 const GALLERY = [
-  ['Hair', 'Blow dry and styling', IMAGES.hairStyle], ['Hair', 'Pastel colour', IMAGES.hairColor], ['Hair', 'Soft waves', IMAGES.hair],
-  ['Braids', 'Twisted updo', IMAGES.updo], ['Braids', 'Natural hair care', IMAGES.naturalHair],
-  ['Facials', 'Clay mask facial', IMAGES.facial], ['Facials', 'Serum treatment', IMAGES.serum],
-  ['Spa', 'Massage therapy', IMAGES.spa], ['Spa', 'Spa essentials', IMAGES.spaProducts],
-  ['Makeup', 'Soft glam', IMAGES.makeup], ['Makeup', 'Artist palette', IMAGES.makeupPalette], ['Makeup', 'Everyday essentials', IMAGES.makeupFlatlay],
-  ['Pedicure', 'Classic pedicure', IMAGES.pedicure], ['Pedicure', 'Nail art', IMAGES.nailArt], ['Pedicure', 'Natural manicure', IMAGES.manicure],
+  ['Henna', 'Bridal lalle design', IMAGES.henna],
+  ['Henna', 'Intricate hand henna', IMAGES.hennaDetail],
+  ['Henna', 'Feet henna for Eid', IMAGES.hennaFeet],
+  ['Kitso', 'Senegalese twists', IMAGES.twisting],
+  ['Kitso', 'One-one braids', IMAGES.oneOne],
+  ['Kitso', 'Mini braids', IMAGES.mini],
+  ['Kitso', 'Cornrow dankwali', IMAGES.cornrows],
+  ['Facials', 'Clay mask facial', IMAGES.facial],
+  ['Facials', 'Brightening serum', IMAGES.serum],
+  ['Spa', 'Relaxation massage', IMAGES.spa],
+  ['Makeup', 'Arewa bridal glam', IMAGES.makeupBridal],
+  ['Makeup', 'Everyday modest look', IMAGES.makeupFlat],
+  ['Nails', 'Classic pedicure', IMAGES.pedicure],
+  ['Nails', 'Gel nail art', IMAGES.nailArt],
+  ['Kitso', 'Ghana weaving', IMAGES.kitso],
 ];
 
 const wipeDatabase = () => Promise.all(Object.values(models).map((Model) => Model.deleteMany({})));
@@ -150,9 +172,9 @@ const seedDatabase = async ({ fresh = false, log = true } = {}) => {
   /* ----------------------------- Settings + users ---------------------------- */
   await Setting.findOneAndUpdate({ key: 'main' }, {
     businessName: "Aisha's Salon",
-    tagline: 'Where beauty meets luxury',
-    about: "Aisha's Salon is a full-service beauty destination offering hair, braiding, skincare, spa, makeup and nail services delivered by experienced professionals in a calm, luxurious space.",
-    address: 'Bayero University, Kano, Nigeria',
+    tagline: 'Where beauty meets tradition',
+    about: "Aisha's Salon is a full-service beauty destination in the heart of Kano, offering henna (lalle), kitso braiding, skincare, spa, Arewa bridal makeup and nail services — delivered by experienced professionals in a calm, welcoming space that celebrates Northern Nigerian beauty.",
+    address: 'Bayero University Road, Kano, Nigeria',
     email: 'hello@aishasalon.com',
     phone: '',
     socialLinks: {
@@ -305,15 +327,15 @@ const seedDatabase = async ({ fresh = false, log = true } = {}) => {
 
   /* --------------------------------- Inventory -------------------------------- */
   const suppliers = await Supplier.create([
-    { name: 'Glow Beauty Supplies', contactPerson: 'Mr. Emeka Obi', phone: '08055550101', email: 'sales@glowbeauty.ng', address: 'Balogun Market, Lagos Island' },
-    { name: 'Royal Hair Imports', contactPerson: 'Mrs. Sade Cole', phone: '08055550102', email: 'orders@royalhair.ng', address: 'Trade Fair Complex, Ojo, Lagos' },
-    { name: 'PureSkin Distributors', contactPerson: 'Miss Joy Etim', phone: '08055550103', email: 'hello@pureskin.ng', address: 'Allen Avenue, Ikeja, Lagos' },
+    { name: 'Kano Beauty Supplies', contactPerson: 'Malam Usman Danladi', phone: '08055550101', email: 'sales@kanobeauty.ng', address: 'Kurmi Market, Kano City' },
+    { name: 'Arewa Hair Imports', contactPerson: 'Hajiya Ramatu Sule', phone: '08055550102', email: 'orders@arewahair.ng', address: 'Sabon Gari Market, Kano' },
+    { name: 'NorthSkin Distributors', contactPerson: 'Hajiya Bilkisu Musa', phone: '08055550103', email: 'hello@northskin.ng', address: 'Bompai Road, Kano' },
   ]);
   const items = await InventoryItem.create([
-    ['Moisturising Shampoo 1L', 'HAIR-SH-001', 'Hair Care', 0, 18, 6, 4500, 7500, 'bottles'],
-    ['Deep Conditioner 1L', 'HAIR-CN-002', 'Hair Care', 0, 4, 6, 5200, 8500, 'bottles'],
-    ['Braiding Hair Extensions', 'HAIR-EX-003', 'Hair Care', 1, 60, 20, 1200, 2500, 'packs'],
-    ['Heat Protectant Spray', 'HAIR-HP-004', 'Hair Care', 1, 9, 5, 3800, 6500, 'bottles'],
+    ['Henna Powder (Black) 500g', 'HEN-BP-001', 'Henna', 0, 18, 6, 2500, 5000, 'packs'],
+    ['Henna Powder (Red) 500g', 'HEN-RP-002', 'Henna', 0, 12, 5, 2500, 5000, 'packs'],
+    ['Henna Cones (Ready-mix)', 'HEN-CN-003', 'Henna', 0, 40, 15, 800, 1500, 'pieces'],
+    ['Braiding Thread (Assorted)', 'KIT-BT-004', 'Kitso', 1, 60, 20, 500, 1200, 'rolls'],
     ['Gel Nail Polish Set', 'NAIL-GP-005', 'Nails', 0, 3, 5, 9000, 15000, 'sets'],
     ['Acetone Remover 500ml', 'NAIL-AC-006', 'Nails', 0, 14, 4, 1500, 3000, 'bottles'],
     ['Vitamin C Serum 30ml', 'SKIN-VC-007', 'Skin Care', 2, 22, 8, 6500, 12000, 'bottles'],
